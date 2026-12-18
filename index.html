@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Sparepart & Panduan Mekanik Hino 500 (J08E)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>HINO 500 FIELD MECHANIC GUIDE</h1>
+        <p>Katalog Lengkap Komponen, Hidrolik, Kaki-kaki, Elektrik, Fuel & DTC (J08E)</p>
+      </div>
+      <div class="badge-spec">24V System • Euro 2 & Euro 4</div>
+    </div>
+  </header>
+
+  <main class="container">
+       <!-- Navigation Tabs -->
+        <nav class="tabs" style="grid-template-columns: repeat(5, 1fr);">
+      <button class="tab-btn active" data-tab="catalog">Sparepart</button>
+      <button class="tab-btn" data-tab="checklist">SOP Cek</button>
+      <button class="tab-btn" data-tab="dtc">Kode DTC</button>
+      <button class="tab-btn" data-tab="specs">Oli & Torsi</button>
+      <button class="tab-btn" data-tab="indicators">Indikator</button>
+    </nav>
+
+    <!-- TAB 1: KATALOG SPAREPART -->
+    <section id="sec-catalog" class="section active">
+      <div class="controls">
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari komponen, gejala, atau lokasi (misal: PTO, king pin, SCV, CKP, booster)..."
+          />
+          <button class="clear-btn" id="clearSearch" title="Hapus pencarian">✕</button>
+        </div>
+
+        <div class="filter-pills" id="categoryPills">
+          <button class="pill active" data-cat="ALL">Semua Sistem</button>
+          <button class="pill" data-cat="fuel">Fuel & Common Rail</button>
+          <button class="pill" data-cat="hydraulic">Hidrolik & Steering</button>
+          <button class="pill" data-cat="elec">Elektrik 24V & Sensor</button>
+          <button class="pill" data-cat="undercarriage">Kaki-kaki & Gardan</button>
+          <button class="pill" data-cat="brake">Air Brake & Kopling</button>
+          <button class="pill" data-cat="engine">Engine & Cooling</button>
+          <button class="pill" data-cat="trans">Transmisi</button>
+          <button class="pill" data-cat="euro4">Emisi Euro 4</button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span id="partCount">Menampilkan komponen...</span>
+        <div class="accordion-actions">
+          <button class="mini-btn" id="expandAllBtn">Buka Semua</button>
+          <button class="mini-btn" id="collapseAllBtn">Tutup Semua</button>
+        </div>
+      </div>
+
+      <div class="part-list" id="partList"></div>
+    </section>
+
+    <!-- TAB 2: CHECKLIST TROUBLESHOOTING -->
+    <section id="sec-checklist" class="section">
+      <div class="checklist-header">
+        <span>Progres centang tersimpan otomatis di memori browser</span>
+        <button class="reset-btn" id="resetChecklistBtn">Reset Centang</button>
+      </div>
+      <div id="checklistContainer"></div>
+    </section>
+
+    <!-- TAB 3: KODE DTC -->
+    <section id="sec-dtc" class="section">
+      <div class="search-box dtc-search-wrap">
+        <input
+          type="text"
+          id="dtcSearch"
+          placeholder="Cari kode DTC atau gejala (misal: P0087, P0335, P2463, low power)..."
+        />
+      </div>
+      <div id="dtcList"></div>
+    </section>
+    
+        <!-- TAB 4: KAPASITAS OLI & TORSI PENGENCANGAN -->
+    <section id="sec-specs" class="section">
+      <div id="specsContainer"></div>
+    </section>
+    
+        <!-- TAB 5: INDIKATOR DASHBOARD HINO 500 -->
+    <section id="sec-indicators" class="section">
+      <div id="indicatorsContainer"></div>
+    </section>
+
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
